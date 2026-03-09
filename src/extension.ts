@@ -31,6 +31,14 @@ export function activate(context: vscode.ExtensionContext) {
   const viewTransactionsCommand = vscode.commands.registerCommand(
     "ofx.viewTransactions",
     async (uri: vscode.Uri) => {
+      if (!uri) {
+        const editor = vscode.window.activeTextEditor;
+        if (!editor || editor.document.languageId !== "ofx") {
+          vscode.window.showErrorMessage("Please open an OFX file");
+          return;
+        }
+        uri = editor.document.uri;
+      }
       OFXWebviewPanel.createOrShow(context.extensionUri, uri);
     }
   );
